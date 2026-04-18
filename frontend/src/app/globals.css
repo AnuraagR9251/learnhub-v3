@@ -1,0 +1,107 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+@import "tailwindcss";
+
+:root {
+  --accent: #7c3aed;
+  --accent2: #f59e0b;
+  --accent3: #10b981;
+  --danger: #ef4444;
+  --sidebar-w: 260px;
+}
+
+* { box-sizing: border-box; }
+body { font-family: 'Inter', -apple-system, sans-serif; }
+
+/* ── Scrollbar ─────────────────────────── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-thumb { background: #334155; border-radius: 99px; }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* ── Animations ────────────────────────── */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes slideIn { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: none; } }
+@keyframes popIn { from { transform: scale(0.85); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes pulse-ring { 0% { transform: scale(1); opacity: 1; } 100% { transform: scale(1.3); opacity: 0; } }
+@keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes xpFloat { 0% { opacity: 1; transform: translateY(0); } 60% { opacity: 1; transform: translateY(-28px); } 100% { opacity: 0; transform: translateY(-48px); } }
+
+.animate-fade-up { animation: fadeUp 0.4s ease; }
+.animate-slide-in { animation: slideIn 0.3s ease; }
+.animate-pop-in { animation: popIn 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+.animate-float { animation: float 3s ease-in-out infinite; }
+
+/* ── Glass card ────────────────────────── */
+.glass-card {
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(148, 163, 184, 0.1);
+  border-radius: 16px;
+  transition: all 0.2s ease;
+}
+.glass-card:hover {
+  border-color: rgba(124, 58, 237, 0.3);
+  box-shadow: 0 8px 32px rgba(124, 58, 237, 0.08);
+}
+
+/* ── Gradient text ─────────────────────── */
+.gradient-text {
+  background: linear-gradient(135deg, #7c3aed, #06b6d4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── XP bar ────────────────────────────── */
+.xp-track { height: 10px; background: rgba(148, 163, 184, 0.15); border-radius: 99px; overflow: hidden; }
+.xp-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, #7c3aed, #f59e0b); transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1); }
+
+/* ── Progress bar ──────────────────────── */
+.progress-track { height: 6px; background: rgba(148, 163, 184, 0.15); border-radius: 99px; overflow: hidden; }
+.progress-fill { height: 100%; border-radius: 99px; transition: width 0.9s cubic-bezier(0.4, 0, 0.2, 1); }
+
+/* ── Heatmap ───────────────────────────── */
+.hm-cell {
+  width: 13px; height: 13px; border-radius: 3px;
+  background: rgba(148, 163, 184, 0.1);
+  cursor: pointer; transition: transform 0.1s;
+}
+.hm-cell:hover { transform: scale(1.6); z-index: 2; }
+.hm-cell.l1 { background: rgba(124, 58, 237, 0.25); }
+.hm-cell.l2 { background: rgba(124, 58, 237, 0.50); }
+.hm-cell.l3 { background: rgba(124, 58, 237, 0.75); }
+.hm-cell.l4 { background: rgba(124, 58, 237, 1.00); }
+
+/* ── Quiz option ───────────────────────── */
+.quiz-option {
+  border: 1.5px solid rgba(148, 163, 184, 0.15);
+  border-radius: 12px; padding: 14px 16px;
+  cursor: pointer; background: rgba(15, 23, 42, 0.4);
+  transition: all 0.15s; display: flex;
+  align-items: center; gap: 12px;
+}
+.quiz-option:hover:not(:disabled) { border-color: #7c3aed; background: rgba(124, 58, 237, 0.06); }
+.quiz-option.correct { border-color: #10b981 !important; background: rgba(16, 185, 129, 0.1) !important; }
+.quiz-option.wrong { border-color: #ef4444 !important; background: rgba(239, 68, 68, 0.08) !important; }
+.quiz-option:disabled { cursor: default; }
+
+/* ── Sidebar active link ───────────────── */
+.nav-link-active {
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.15), rgba(124, 58, 237, 0.08));
+  color: #7c3aed !important;
+  border-right: 3px solid #7c3aed;
+}
+
+/* ── Skeleton loader ───────────────────── */
+.skeleton {
+  background: linear-gradient(90deg, rgba(148, 163, 184, 0.06) 25%, rgba(148, 163, 184, 0.12) 50%, rgba(148, 163, 184, 0.06) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 8px;
+}
+
+/* ── Difficulty badges ─────────────────── */
+.diff-easy { background: rgba(16, 185, 129, 0.12); color: #10b981; }
+.diff-medium { background: rgba(245, 158, 11, 0.12); color: #f59e0b; }
+.diff-hard { background: rgba(239, 68, 68, 0.12); color: #ef4444; }
